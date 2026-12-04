@@ -274,7 +274,7 @@ def specVersion = "5"
 def vendor = "thelm"
 
 group = "thelm.jaopca"
-version = "5.0.15.25"
+version = "5.0.16.26"
 
 def archivesName = "${modName}-${mcVersion}"
 base.archivesName = archivesName
@@ -329,7 +329,7 @@ dependencies {
 
 	// Common
 	implementation("net.mezzdev.config:mezz_config-1.21.1-neoforge:0.7.1") {transitive = false}
-	implementation("mezz.jei:jei-1.21.1-neoforge:19.57.0.450") {transitive = false}
+	implementation("mezz.jei:jei-1.21.1-neoforge:19.76.1.484") {transitive = false}
 	implementation "thelm.jeimodelbridge:JEIModelBridge:21.1.0"
 	implementation "top.theillusivec4.curios:curios-neoforge:9.5.1+1.21.1"
 	implementation("software.bernie.geckolib:geckolib-neoforge-1.21.1:4.9.2") {transitive = false}
