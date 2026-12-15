@@ -29,6 +29,7 @@ repositories {
 			}
 		}
 		filter {
+			includeGroup "net.mezzdev.config"
 			includeGroup "mezz.jei"
 			includeGroup "blusunrize.immersiveengineering"
 			includeGroup "com.blamejared.crafttweaker"
@@ -261,7 +262,8 @@ dependencies {
 	forge "net.minecraftforge:forge:1.19.2-43.5.2"
 
 	// Common
-	modImplementation("mezz.jei:jei-1.19.2-forge:11.8.1.1034") {transitive = false}
+	modImplementation("net.mezzdev.config:mezz_config-1.19.2-forge:0.7.1") {transitive = false}
+	modImplementation("mezz.jei:jei-1.19.2-forge:11.81.0.1103") {transitive = false}
 	modImplementation "com.tterrag.registrate:Registrate:MC1.19-1.1.5"
 	modImplementation "top.theillusivec4.curios:curios-forge:1.19.2-5.1.6.4"
 	modImplementation "software.bernie.geckolib:geckolib-forge-1.19:3.1.40"
