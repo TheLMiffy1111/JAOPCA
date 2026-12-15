@@ -30,6 +30,7 @@ repositories {
 			}
 		}
 		filter {
+			includeGroup "net.mezzdev.config"
 			includeGroup "mezz.jei"
 			includeGroup "CraftTweaker2"
 			includeGroup "epicsquid.mysticallib"
