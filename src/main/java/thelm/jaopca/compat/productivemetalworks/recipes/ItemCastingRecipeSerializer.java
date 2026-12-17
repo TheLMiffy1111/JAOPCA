@@ -1,0 +1,54 @@
+package thelm.jaopca.compat.productivemetalworks.recipes;
+
+import java.util.Objects;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+import com.google.gson.JsonElement;
+
+import cy.jdkdigital.productivemetalworks.recipe.ItemCastingRecipe;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
+import thelm.jaopca.api.recipes.IRecipeSerializer;
+import thelm.jaopca.utils.MiscHelper;
+
+public class ItemCastingRecipeSerializer implements IRecipeSerializer {
+
+	private static final Logger LOGGER = LogManager.getLogger();
+
+	public final ResourceLocation key;
+	public final Object cast;
+	public final Object input;
+	public final int inputAmount;
+	public final Object output;
+	public final int outputCount;
+	public final boolean consumeCast;
+
+	public ItemCastingRecipeSerializer(ResourceLocation key, Object cast, Object input, int inputAmount, Object output, int outputCount, boolean consumeCast) {
+		this.key = Objects.requireNonNull(key);
+		this.cast = cast;
+		this.input = input;
+		this.inputAmount = inputAmount;
+		this.output = output;
+		this.outputCount = outputCount;
+		this.consumeCast = consumeCast;
+	}
+
+	@Override
+	public JsonElement get() {
+		SizedFluidIngredient fluidIng = MiscHelper.INSTANCE.getSizedFluidIngredient(input, inputAmount);
+		if(fluidIng == null) {
+			throw new IllegalArgumentException("Empty ingredient in recipe "+key+": "+input);
+		}
+		Ingredient ing = MiscHelper.INSTANCE.getIngredient(cast);
+		ItemStack out = MiscHelper.INSTANCE.getItemStack(output, outputCount);
+		if(out.isEmpty()) {
+			throw new IllegalArgumentException("Empty output in recipe "+key+": "+output);
+		}
+		ItemCastingRecipe recipe = new ItemCastingRecipe(ing == null ? Ingredient.EMPTY : ing, fluidIng, out, consumeCast);
+		return MiscHelper.INSTANCE.serializeRecipe(recipe);
+	}
+}

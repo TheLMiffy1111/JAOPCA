@@ -48,7 +48,7 @@ public class CastingBasinRecipeSerializer implements IRecipeSerializer {
 		FluidStack funcStack = MiscHelper.INSTANCE.getFluidStack(input, inputAmount);
 		Ingredient ing = MiscHelper.INSTANCE.getIngredient(cast);
 		ItemStack out = MiscHelper.INSTANCE.getItemStack(output, outputCount);
-		if(out == null) {
+		if(out.isEmpty()) {
 			throw new IllegalArgumentException("Empty output in recipe "+key+": "+output);
 		}
 		CastingBasinRecipe recipe = new CastingBasinRecipe(ing == null ? Ingredient.EMPTY : ing, funcStack, BuiltInRegistries.ITEM.getKey(out.getItem()), out.getCount(), time);

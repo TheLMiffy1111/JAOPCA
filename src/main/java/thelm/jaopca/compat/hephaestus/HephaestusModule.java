@@ -96,7 +96,6 @@ public class HephaestusModule implements IModule {
 				helper.registerMeltingRecipe(
 						miscHelper.getRecipeKey("hephaestus.ore_to_molten", material.getName()),
 						oreLocation, null, 50, moltenLocation, 180, tempFunction, 150);
-
 			}
 		}
 	}

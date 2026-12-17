@@ -274,7 +274,7 @@ def specVersion = "5"
 def vendor = "thelm"
 
 group = "thelm.jaopca"
-version = "5.0.16.26"
+version = "5.0.17.27"
 
 def archivesName = "${modName}-${mcVersion}"
 base.archivesName = archivesName
@@ -339,7 +339,7 @@ dependencies {
 	implementation "dev.technici4n:GrandPower:3.0.2"
 	implementation "dev.architectury:architectury-neoforge:13.0.8"
 	forgeRuntimeLibrary "org.sinytra:connector:2.0.0-beta.17+1.21.1"
-	implementation("org.sinytra.forgified-fabric-api:forgified-fabric-api:0.116.7+2.2.4+1.21.1") {transitive = false}
+	implementation("org.sinytra.forgified-fabric-api:forgified-fabric-api:0.116.15+2.3.6+1.21.1") {transitive = false}
 	implementation "curse.maven:connector-extras-913445:5618470"
 	implementation "dev.latvian.mods:rhino:2101.2.7-build.85"
 
@@ -428,8 +428,11 @@ dependencies {
 
 	// Oritech
 	implementation "earth.terrarium.athena:athena-neoforge-1.21.1:4.0.6"
-	implementation("io.wispforest:owo-lib-neoforge:0.12.15.1-beta.6+1.21") {transitive = false}
+	implementation("io.wispforest:owo-lib-neoforge:0.12.15.6-beta.1+1.21") {transitive = false}
 	implementation "curse.maven:oritech-1030830:8780299"
+
+	// Productive Metalworks
+	implementation "curse.maven:productive-metalworks-1184570:8558526"
 
 	// Railcraft Reborn
 	implementation "curse.maven:railcraft-reborn-901491:7393678"
@@ -543,6 +546,7 @@ def curseforgeDependencies = [
 	"occultism",
 	"open-loader",
 	"oritech",
+	"productive-metalworks",
 	"railcraft-reborn",
 	"techreborn",
 	"thaumaturge",

@@ -50,7 +50,7 @@ public class CastingTableRecipeSerializer implements IRecipeSerializer {
 		FluidStack funcStack = MiscHelper.INSTANCE.getFluidStack(input, inputAmount);
 		Ingredient ing = MiscHelper.INSTANCE.getIngredient(cast);
 		ItemStack out = MiscHelper.INSTANCE.getItemStack(output, outputCount);
-		if(out == null) {
+		if(out.isEmpty()) {
 			throw new IllegalArgumentException("Empty output in recipe "+key+": "+output);
 		}
 		CastingTableRecipe recipe = new CastingTableRecipe(ing == null ? Ingredient.EMPTY : ing, consumeCast, funcStack, BuiltInRegistries.ITEM.getKey(out.getItem()), out.getCount(), time);
