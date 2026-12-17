@@ -172,7 +172,7 @@ def specVersion = "6"
 def vendor = "thelm"
 
 group = "thelm.jaopca"
-version = "6.0.4.5"
+version = "6.0.5.6"
 
 def archivesName = "${modName}-${mcVersion}"
 base.archivesName = archivesName
@@ -252,15 +252,18 @@ dependencies {
 	implementation "earth.terrarium.athena:athena-neoforge-26.1:4.7.3"
 	implementation "curse.maven:oritech-1030830:8780393"
 
+	// Productive Metalworks
+	implementation "curse.maven:productive-metalworks-1184570:9629687"
+
 	// Railcraft Reborn
-	implementation "curse.maven:railcraft-reborn-901491:8671915"
+	implementation "curse.maven:railcraft-reborn-901491:10306839"
 
 	// Thaumaturge
 	implementation "curse.maven:lithostitched-936015:9170254"
 	implementation "curse.maven:thaumaturge-1628024:9428045"
 
 	// Theurgy
-	implementation("com.klikli_dev:theurgy-26.1.2-neoforge:1.114.0") {transitive = false}
+	implementation("com.klikli_dev:theurgy-26.1.2-neoforge:1.119.0") {transitive = false}
 
 	// Voluminous Energy
 	implementation "curse.maven:voluminous-energy-416704:9658085"
@@ -338,6 +341,7 @@ def curseforgeDependencies = [
 	"neovitae",
 	"occultism",
 	"oritech",
+	"productive-metalworks",
 	"railcraft-reborn",
 	"thaumaturge",
 	"theurgy",

@@ -12,6 +12,7 @@
 	],
 	"client": [
 		"BlockStateModelLoaderMixin",
+		"EventHooksMixin",
 		"ItemStackRenderStateAccessor",
 		"SpriteContentsAccessor"
 	],
